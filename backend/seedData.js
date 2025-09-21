@@ -647,11 +647,15 @@ seedDatabase();
 // import mongoose from 'mongoose';
 // import bcrypt from 'bcrypt';
 // import dotenv from 'dotenv';
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 // // Load environment variables
 // dotenv.config();
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 // Student Schema (inline for this script)
 const studentSchema = new mongoose.Schema({
@@ -819,6 +823,175 @@ async function seedDatabase() {
 
 // Run the seed function
 seedDatabase();
+=======
+// // Admin Schema (inline for this script)
+// const adminSchema = new mongoose.Schema({
+//   name: { type: String, required: true, trim: true, index: true },
+//   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+//   passwordHash: { type: String, required: true, select: false },
+//   role: {
+//     type: String,
+//     enum: ['superadmin', 'instituteAdmin', 'auditor'],
+//     default: 'instituteAdmin',
+//     required: true
+//   },
+//   instituteId: { type: mongoose.Schema.Types.ObjectId, ref: 'Institute' },
+//   instituteName: { type: String, trim: true },
+//   designation: { type: String, trim: true },
+//   employeeId: { type: String, unique: true, sparse: true, trim: true },
+//   isActive: { type: Boolean, default: true },
+//   lastLogin: { type: Date, default: null },
+//   complianceAccess: {
+//     nirf: { type: Boolean, default: true },
+//     naac: { type: Boolean, default: true },
+//     nba: { type: Boolean, default: true },
+//     ugc: { type: Boolean, default: true },
+//     aicte: { type: Boolean, default: false },
+//     custom: [String]
+//   },
+//   reportGeneration: {
+//     canGenerateReports: { type: Boolean, default: true },
+//     reportTypes: {
+//       type: [String],
+//       default: ['nirf', 'naac', 'annual', 'academic']
+//     },
+//     lastReportGenerated: { type: Date, default: null },
+//     reportsGeneratedCount: { type: Number, default: 0 }
+//   },
+//   phone: { type: String, trim: true },
+//   metadata: {
+//     joiningDate: Date,
+//     qualification: String,
+//     experience: Number,
+//     specialization: [String]
+//   }
+// }, { timestamps: true });
+
+// const Admin = mongoose.model('Admin', adminSchema);
+
+// // Sample admin data
+// const sampleAdmins = [
+//   {
+//     name: 'Global SuperAdmin',
+//     email: 'superadmin@system.com',
+//     password: 'SuperAdmin123!',
+//     role: 'superadmin',
+//     designation: 'System Owner',
+//     isActive: true,
+//     lastLogin: new Date(),
+//     phone: '+919876543210',
+//     metadata: {
+//       joiningDate: new Date('2020-01-01'),
+//       qualification: 'MBA',
+//       experience: 15,
+//       specialization: ['Governance', 'Compliance']
+//     }
+//   },
+//   {
+//     name: 'Dr. Priya Sharma',
+//     email: 'priya.sharma@institute1.edu',
+//     password: 'PriyaAdmin456',
+//     role: 'instituteAdmin',
+//     instituteId: new mongoose.Types.ObjectId(),
+//     instituteName: 'Institute of Technology Delhi',
+//     designation: 'Dean of Academics',
+//     employeeId: 'EMP1001',
+//     isActive: true,
+//     lastLogin: new Date(),
+//     complianceAccess: { nirf: true, naac: true, nba: false, ugc: true, aicte: false },
+//     reportGeneration: { canGenerateReports: true, reportTypes: ['nirf', 'naac', 'annual'] },
+//     phone: '9876501234',
+//     metadata: {
+//       joiningDate: new Date('2021-07-15'),
+//       qualification: 'PhD',
+//       experience: 12,
+//       specialization: ['AI', 'Data Science']
+//     }
+//   },
+//   {
+//     name: 'Prof. Arjun Verma',
+//     email: 'arjun.verma@institute2.edu',
+//     password: 'ArjunAdmin789',
+//     role: 'instituteAdmin',
+//     instituteId: new mongoose.Types.ObjectId(),
+//     instituteName: 'National College of Business',
+//     designation: 'Head of Department',
+//     employeeId: 'EMP2002',
+//     isActive: true,
+//     lastLogin: new Date(),
+//     complianceAccess: { nirf: true, naac: false, nba: true, ugc: true, aicte: true },
+//     reportGeneration: { canGenerateReports: true, reportTypes: ['nba', 'ugc', 'financial'] },
+//     phone: '9123456789',
+//     metadata: {
+//       joiningDate: new Date('2019-03-10'),
+//       qualification: 'M.Com',
+//       experience: 10,
+//       specialization: ['Finance', 'Audit']
+//     }
+//   },
+//   {
+//     name: 'Auditor Meena Rao',
+//     email: 'meena.rao@audit.org',
+//     password: 'AuditMeena001',
+//     role: 'auditor',
+//     designation: 'External Auditor',
+//     isActive: true,
+//     lastLogin: new Date(),
+//     phone: '9988776655',
+//     metadata: {
+//       joiningDate: new Date('2022-09-05'),
+//       qualification: 'CA',
+//       experience: 8,
+//       specialization: ['Auditing', 'NAAC Compliance']
+//     }
+//   }
+// ];
+
+// // Function to seed the database
+// async function seedDatabase() {
+//   try {
+//     console.log('🔄 Connecting to MongoDB...');
+//     await mongoose.connect(process.env.MONGODB_URI, {
+//       useNewUrlParser: true,
+//       useUnifiedTopology: true
+//     });
+//     console.log('✅ Connected to MongoDB Atlas');
+
+//     console.log('🔄 Clearing existing admins...');
+//     await Admin.deleteMany({});
+//     console.log('✅ Existing admins cleared');
+
+//     console.log('🔄 Inserting sample admins...');
+//     for (const adminData of sampleAdmins) {
+//       const { password, ...rest } = adminData;
+//       const passwordHash = await bcrypt.hash(password, 10);
+//       const admin = new Admin({ ...rest, passwordHash });
+//       await admin.save();
+//       console.log(`✅ Added admin: ${admin.name} (${admin.role})`);
+//     }
+
+//     console.log('🎉 Sample admins inserted successfully!');
+//     console.log('\n📋 Sample Login Credentials:');
+//     console.log('================================');
+//     sampleAdmins.forEach((admin, index) => {
+//       console.log(`${index + 1}. Email: ${admin.email}`);
+//       console.log(`   Password: ${admin.password}`);
+//       console.log(`   Role: ${admin.role}`);
+//       console.log('   -------------------------');
+//     });
+
+//   } catch (error) {
+//     console.error('❌ Error seeding database:', error);
+//   } finally {
+//     await mongoose.connection.close();
+//     console.log('🔌 Database connection closed');
+//     process.exit(0);
+//   }
+// }
+
+// // Run the seed function
+// seedDatabase();
+>>>>>>> Stashed changes
 =======
 // // Admin Schema (inline for this script)
 // const adminSchema = new mongoose.Schema({
