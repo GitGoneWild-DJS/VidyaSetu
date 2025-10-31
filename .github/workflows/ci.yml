@@ -1,0 +1,77 @@
+name: CI - Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Check for environment template
+      run: |
+        if [ ! -f .env.example ]; then
+          echo "Error: .env.example not found"
+          exit 1
+        fi
+
+    - name: Build project
+      run: npm run build
+
+    - name: Run linter (if configured)
+      run: npm run lint --if-present
+      continue-on-error: true
+
+    # Uncomment when tests are added
+    # - name: Run tests
+    #   run: npm test
+
+  backend-check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20.x'
+
+    - name: Install backend dependencies
+      run: |
+        cd backend
+        npm install --if-present || echo "No backend package.json found"
+
+    - name: Check backend environment template
+      run: |
+        if [ ! -f backend/.env.example ]; then
+          echo "Error: backend/.env.example not found"
+          exit 1
+        fi
+
+    - name: Verify no secrets in code
+      run: |
+        if grep -r "password.*=.*['\"].*['\"]" --include="*.js" --include="*.jsx" backend/ src/ 2>/dev/null | grep -v ".example"; then
+          echo "Warning: Potential hardcoded passwords found"
+          exit 1
+        fi

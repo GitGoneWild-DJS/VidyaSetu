@@ -1,3 +1,27 @@
+// ================================================================================================
+// ⚠️  SECURITY WARNING - READ BEFORE RUNNING THIS SCRIPT
+// ================================================================================================
+//
+// 🔐 This file contains SAMPLE/DEMO credentials for development and testing purposes ONLY
+//
+// ⚠️  NEVER use these credentials in production environments
+// ⚠️  NEVER deploy these passwords to live systems
+// ⚠️  NEVER share these credentials outside your development team
+//
+// 📝 All passwords in this file are:
+//    - For LOCAL DEVELOPMENT ONLY
+//    - Will be hashed with bcrypt before storage
+//    - Should be changed immediately in any non-development environment
+//
+// 🔒 For Production:
+//    1. Generate strong, unique passwords for each user
+//    2. Use a secure password manager
+//    3. Implement proper password policies
+//    4. Enable 2FA where possible
+//    5. Rotate credentials regularly
+//
+// ================================================================================================
+
 // // // // // seedData.js - Script to add sample students to MongoDB
 // // // // import mongoose from 'mongoose';
 // // // // import bcrypt from 'bcrypt';
@@ -62,7 +86,7 @@
 // // // // // Hash password before saving
 // // // // studentSchema.pre('save', async function(next) {
 // // // //   if (!this.isModified('studentPassword')) return next();
-  
+
 // // // //   try {
 // // // //     const salt = await bcrypt.genSalt(10);
 // // // //     this.studentPassword = await bcrypt.hash(this.studentPassword, salt);
@@ -141,7 +165,7 @@
 
 // // // //     // Insert sample students
 // // // //     console.log('🔄 Inserting sample students...');
-    
+
 // // // //     for (const studentData of sampleStudents) {
 // // // //       const student = new Student(studentData);
 // // // //       await student.save();
@@ -151,7 +175,7 @@
 // // // //     console.log('🎉 Sample data inserted successfully!');
 // // // //     console.log('\n📋 Sample Login Credentials:');
 // // // //     console.log('================================');
-    
+
 // // // //     sampleStudents.forEach((student, index) => {
 // // // //       console.log(`${index + 1}. Student ID: ${student.studentId}`);
 // // // //       console.log(`   Password: ${student.studentPassword}`);
@@ -462,7 +486,33 @@ studentSchema.pre('save', async function (next) {
   }
 });
 
-const Student = mongoose.model('Student', studentSchema);
+const Student = mongoose.model('Student');
+
+// ================================================================================================
+// ⚠️  DEVELOPMENT SAMPLE DATA - SECURITY NOTICE
+// ================================================================================================
+//
+// The following sample data contains DEMO CREDENTIALS for testing purposes only:
+//
+// 🔐 Sample Student Credentials (DO NOT USE IN PRODUCTION):
+//    - Student IDs: 202400000001 - 202400000007
+//    - Passwords: Password123!, SecurePass456, StrongPass789, etc.
+//    - All emails use @example.com (fictional domain)
+//    - Phone numbers are dummy data
+//
+// ⚠️  Security Reminders:
+//    ✓ These passwords will be hashed before database insertion
+//    ✓ Use only in local development environments
+//    ✓ Delete this seed data before production deployment
+//    ✓ Generate unique, strong credentials for real users
+//
+// 💡 To generate secure passwords in production:
+//    - Minimum 12 characters
+//    - Mix of uppercase, lowercase, numbers, symbols
+//    - Use a password generator or bcrypt directly
+//    - Never reuse passwords across accounts
+//
+// ================================================================================================
 
 // Sample student data
 const sampleStudents = [

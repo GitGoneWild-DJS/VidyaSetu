@@ -1,3 +1,55 @@
+# Dependencies
 node_modules/
-.env
 .node_modules
+package-lock.json
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.production
+backend/.env
+backend/.env.local
+
+# Build outputs
+dist/
+build/
+*.log
+*.tgz
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Android
+android/.gradle/
+android/.idea/
+android/app/build/
+android/local.properties
+android/*.iml
+android/.cxx/
+android/captures/
+
+# Coverage & Test reports
+coverage/
+.nyc_output/
+*.lcov
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
